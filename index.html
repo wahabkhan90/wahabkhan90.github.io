@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wahab Khan Portfolio</title>
+<meta name="claude:search" content="An animated dark personal portfolio for Wahab Khan with Home, Services, Work and Contact pages, a header, footer and WK logo. It covers SEO, guest posting, development and content writing, with demo work samples and a WhatsApp message button.">
+<style>
+:root{--bg:#0a0906;--card:#14120c;--ink:#f7f1e1;--mut:#b9ae92;--a:#f0d078;--b:#c9972f;--line:#3a3019;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--a);text-decoration:none}
+.w{max-width:1120px;margin:auto;padding:0 22px}
+.glow{position:fixed;z-index:-1;width:52vmax;height:52vmax;border-radius:50%;opacity:.17;pointer-events:none;animation:drift 15s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(12vw,9vh) scale(1.2)}}
+header{position:sticky;top:0;z-index:5;background:#0a0906e6;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--ink);line-height:1.15}
+.logo b{display:block;font-size:1.2rem;letter-spacing:.02em}
+.logo small{color:var(--mut);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase}
+.logo svg{transition:transform .5s}.logo:hover svg{transform:rotate(360deg)}
+.links{display:flex;flex-wrap:wrap;gap:4px}
+.links a{color:var(--mut);padding:7px 14px;border-radius:99px;transition:.25s}
+.links a:hover{color:var(--ink)}
+.links a[aria-current],.b{background:linear-gradient(90deg,var(--a),var(--b));color:#0a0906;font-weight:700}
+.page{display:none}.page.on{display:block;animation:up .6s both}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.hero{min-height:78vh;display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding:40px 22px 60px}
+.hero>div:first-child{flex:1 1 330px}
+h1{font-size:clamp(2.6rem,8vw,5.4rem);line-height:1.04;margin:14px 0;background:linear-gradient(90deg,#fff,var(--a),var(--b),#fff);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:250% center}}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.2;margin-bottom:12px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 16px;color:var(--a);font-size:.9rem}
+.type{font-size:1.35rem;font-weight:700;min-height:1.7em;color:var(--a)}
+.type::after{content:"|";animation:blink .8s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.m{color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.b,.o{display:inline-block;padding:14px 28px;border-radius:99px;transition:transform .25s}
+.o{border:1px solid var(--line);color:var(--ink)}
+.b:hover,.o:hover{transform:translateY(-3px) scale(1.04)}
+.art{margin:auto;width:min(340px,100%);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px)}}
+.spin{animation:spin 26s linear infinite;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;white-space:nowrap}
+.marq div{display:inline-block;animation:slide 22s linear infinite;color:var(--mut);font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+@keyframes slide{to{transform:translateX(-50%)}}
+.sec{padding-top:80px;padding-bottom:30px}
+.g{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:28px}
+.c{background:linear-gradient(160deg,#1b170e,#100e09);border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .35s,border-color .35s,box-shadow .35s}
+.c:hover{transform:translateY(-8px);border-color:var(--b);box-shadow:0 16px 36px #c9972f33}
+.c h3{margin-bottom:6px}.c p,.c li{color:var(--mut)}.c ul{margin:12px 0 0 18px}
+.ic{font-size:2rem;display:block;margin-bottom:12px}
+.thumb{height:140px;border-radius:12px;margin-bottom:16px;display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,#f0d07844,#c9972f55)}
+.demo{display:inline-block;font-size:.72rem;letter-spacing:.14em;border:1px solid var(--a);color:var(--a);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.cta{text-align:center;background:linear-gradient(135deg,#2a2110,#171208);border:1px solid var(--line);border-radius:26px;padding:52px 24px;margin:70px 0}
+footer{border-top:1px solid var(--line);background:#0d0b07;padding:52px 0 22px;margin-top:40px}
+footer .g{margin-top:0}footer a{display:block;color:var(--mut);padding:2px 0}footer a.logo{display:flex;color:var(--ink);margin-bottom:12px}
+.copy{text-align:center;color:var(--mut);font-size:.85rem;border-top:1px solid var(--line);margin-top:30px;padding-top:18px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:6;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #25d36699}70%,100%{box-shadow:0 0 0 18px #25d36600}}
+/* full motion */
+#fx{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#bar{position:fixed;top:0;left:0;height:3px;z-index:20;background:linear-gradient(90deg,var(--a),var(--b));width:0}
+#intro{position:fixed;inset:0;z-index:30;background:#0a0906;display:grid;place-items:center;pointer-events:none;animation:gone .6s 1.3s forwards}
+#intro b{font-size:clamp(2rem,9vw,4rem);color:var(--a);animation:zoom 1.2s both}
+@keyframes zoom{from{opacity:0;letter-spacing:.6em;transform:scale(.6)}}
+@keyframes gone{to{opacity:0;visibility:hidden}}
+.hero>div:first-child>*:not(h1){animation:side .8s 1.4s backwards}
+@keyframes side{from{opacity:0;transform:translateX(-60px)}}
+.page .g>.c:nth-child(2){transition-delay:.12s}.page .g>.c:nth-child(3){transition-delay:.24s}.page .g>.c:nth-child(4){transition-delay:.36s}
+.ic,.thumb{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+.b{position:relative;overflow:hidden}
+.b::after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;background:#fff8;transform:skewX(-20deg);animation:sweep 2.8s infinite}
+@keyframes sweep{60%,100%{left:120%}}
+/* guest posting + form */
+.art{position:relative}.art0{display:block;width:100%}
+.chip{position:absolute;background:#1b170e;border:1px solid var(--b);border-radius:99px;padding:8px 14px;font-weight:700;font-size:.9rem;animation:float 4s ease-in-out infinite}
+.c.hot{border-color:var(--a);animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 6px #f0d07833}to{box-shadow:0 0 30px #f0d07888}}
+.sm{margin-top:20px;font-size:.9rem;padding:10px 18px}
+.faq details{margin-top:14px}summary{cursor:pointer;font-weight:700}details p{margin-top:10px;animation:up .5s}
+label{display:block;margin-top:14px;font-weight:600}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0d0b07;color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--a)}
+#f .b{margin-top:20px}
+h2::after{content:"";display:block;width:70px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,var(--a),var(--b));animation:grow 2s ease-in-out infinite alternate}
+@keyframes grow{to{width:150px}}
+.cta h2::after{margin-inline:auto}
+/* single page */
+.page{display:none}.page.on{display:block}
+.links a.hire{color:#0a0906;background:linear-gradient(90deg,var(--a),var(--b));font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:32px}.stats b{display:block;font-size:2.4rem;color:var(--a)}.stats span{color:var(--mut)}
+.num{font-size:2rem;font-weight:800;color:var(--b)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.tags span{border:1px solid var(--line);border-radius:99px;padding:8px 16px}
+button{font:inherit;color:inherit;cursor:pointer}button.o{background:none}
+.shot{text-align:left;display:block}.shot .thumb{display:grid}.shot h3,.shot p{display:block}
+.zoom{position:fixed;inset:0;z-index:25;background:#000c;border:0;display:grid;place-items:center;padding:22px}.zoom .c{width:min(520px,100%);text-align:left}.zoom .thumb{display:grid;height:220px;font-size:5rem}
+.fm{max-width:580px;margin-top:28px}.fm .b{margin-top:20px}
+.stars button{background:none;border:0;font-size:2rem;color:var(--line)}.stars button.on{color:#ffd166}
+body.still *,body.still *::before,body.still *::after{animation:none!important;transition:none!important}body.still #fx,body.still #intro{display:none}body.still .rv{opacity:1;transform:none}
+@media (max-width:500px){header{position:static}.links{width:100%}.links a{padding:6px 11px;font-size:.92rem}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="intro"><b>Wahab Khan</b></div><div id="bar"></div><canvas id="fx"></canvas>
+<div class="glow" style="top:-20vmax;left:-16vmax;background:radial-gradient(circle,#f0d078,transparent 65%)"></div>
+<div class="glow" style="bottom:-22vmax;right:-16vmax;background:radial-gradient(circle,#c9972f,transparent 65%)"></div>
+<header><nav class="w">
+<a class="logo" href="#home"></a>
+<div class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#guest">Guest Post</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a><a class="b wl hire">Hire me</a></div>
+</nav></header>
+<main>
+<div class="page on" id="p-home">
+<section class="w hero" id="s-home">
+<div>
+<span class="tag">Guest Posting Specialist</span>
+<h1>Guest Posting<br>by Wahab Khan</h1>
+<p class="type" id="type">Quality Backlinks</p>
+<p class="m" style="max-width:520px">I place your articles and links on relevant websites: research, outreach, writing and publishing, handled for you. SEO, development and content writing too.</p>
+<div class="row"><a class="b wl" data-s="Guest Posting">Order a guest post</a><a class="o" href="#work">See my work</a></div>
+<div class="stats"><div><b>2000+</b><span>Orders completed</span></div><div><b>4</b><span>Services</span></div><div><b>💬</b><span>Direct WhatsApp chat</span></div></div>
+</div>
+<div class="art"><svg class="art0" viewBox="0 0 300 300" role="img" aria-label="Illustrated avatar placeholder"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d078"/><stop offset="1" stop-color="#c9972f"/></linearGradient></defs><circle class="spin" cx="150" cy="150" r="144" fill="none" stroke="url(#gr)" stroke-width="3" stroke-dasharray="40 16"/><circle cx="150" cy="150" r="124" fill="#17140d"/><circle cx="150" cy="120" r="46" fill="url(#gr)"/><path d="M70 243c8-48 40-66 80-66s72 18 80 66c-22 20-50 31-80 31s-58-11-80-31z" fill="url(#gr)"/></svg><span class="chip" style="top:4%;left:-2%">🔗 Backlinks</span><span class="chip" style="top:46%;right:-4%;animation-delay:-1.3s">✍️ Articles</span><span class="chip" style="bottom:3%;left:6%;animation-delay:-2.6s">📈 SEO</span></div>
+</section>
+<div class="marq" aria-label="Example niches"><div>Health • Business • Technology • Lifestyle • Travel • Education • Fashion • Home • Health • Business • Technology • Lifestyle • Travel • Education • Fashion • Home • </div><div>Health • Business • Technology • Lifestyle • Travel • Education • Fashion • Home • Health • Business • Technology • Lifestyle • Travel • Education • Fashion • Home • </div></div>
+<section class="w sec" id="s-why"><h2>Why work with me</h2><p class="m">Simple, clear and direct.</p><div class="g"><div class="c rv"><span class="num">01</span><h3>Live links</h3><p>You get the URL of every published post.</p></div><div class="c rv"><span class="num">02</span><h3>Organised tracking</h3><p>Sites, status and links kept in one list.</p></div><div class="c rv"><span class="num">03</span><h3>Approval first</h3><p>Nothing is published before you approve the site.</p></div></div></section>
+<section class="w sec" id="s-how"><h2>How I work</h2><p class="m">Four steps from idea to live link.</p><div class="g"><div class="c rv"><span class="num">01</span><h3>Research</h3><p>Your niche, target pages and suitable sites.</p></div><div class="c rv"><span class="num">02</span><h3>Create</h3><p>An original article with a natural link.</p></div><div class="c rv"><span class="num">03</span><h3>Publish</h3><p>Outreach and placement on the approved site.</p></div><div class="c rv"><span class="num">04</span><h3>Deliver</h3><p>The live link and a short report.</p></div></div></section>
+</div>
+<div class="page" id="p-about">
+<section class="w sec" id="s-about"><h2>About Me</h2><p class="m">I am Wahab Khan. I focus on guest posting, and also do SEO, content writing and web development.</p><div class="tags"><span>Guest Posting</span><span>Link Building</span><span>Outreach</span><span>On-page SEO</span><span>Content Writing</span><span>Web Development</span></div></section>
+</div>
+<div class="page" id="p-services">
+<section class="w sec" id="s-services"><h2>Services</h2><p class="m">Guest posting first, with the support it needs.</p><div class="g"><div class="c rv hot"><span class="num">01</span><h3>Guest Posting</h3><p>Articles and links placed on relevant websites.</p><a class="b wl sm" data-s="Guest Posting">💬 Order on WhatsApp</a></div><div class="c rv"><span class="num">02</span><h3>SEO</h3><p>Keyword research, on-page fixes and technical audits.</p><a class="b wl sm" data-s="SEO">💬 Order on WhatsApp</a></div><div class="c rv"><span class="num">03</span><h3>Content Writing</h3><p>Blog posts, web copy and product descriptions.</p><a class="b wl sm" data-s="Content Writing">💬 Order on WhatsApp</a></div><div class="c rv"><span class="num">04</span><h3>Development</h3><p>Business websites and landing pages.</p><a class="b wl sm" data-s="Development">💬 Order on WhatsApp</a></div></div></section>
+</div>
+<div class="page" id="p-work">
+<section class="w sec" id="s-work"><h2>Orders &amp; Work</h2><p class="m">Demo samples, not client results. Tap a card to enlarge.</p><div class="g"><button type="button" class="c rv shot"><span class="thumb">📈</span><span class="demo">DEMO</span><h3>Health blog outreach</h3><p>Site shortlist and pitch.</p></button><button type="button" class="c rv shot"><span class="thumb">💼</span><span class="demo">DEMO</span><h3>Business guest post</h3><p>Topic ideas and article outline.</p></button><button type="button" class="c rv shot"><span class="thumb">💻</span><span class="demo">DEMO</span><h3>Tech article</h3><p>Structure with natural link placement.</p></button><button type="button" class="c rv shot"><span class="thumb">🌍</span><span class="demo">DEMO</span><h3>Travel content plan</h3><p>A month of topics.</p></button><button type="button" class="c rv shot"><span class="thumb">🛒</span><span class="demo">DEMO</span><h3>Online store website</h3><p>Mobile-first product page layout.</p></button><button type="button" class="c rv shot"><span class="thumb">🔍</span><span class="demo">DEMO</span><h3>Local SEO plan</h3><p>Keywords and page titles.</p></button></div></section>
+</div>
+<div class="page" id="p-guest">
+<section class="w sec" id="s-order"><h2>Guest Post Orders</h2><p class="m">Tell me what you need and send it straight to WhatsApp.</p><form class="c fm" id="of"><h3>📝 Order form</h3><label>👤 Your name<input data-k="Name" autocomplete="name"></label><label>🌐 Your website<input data-k="Website" placeholder="example.com"></label><label>💵 Budget (USD)<input data-k="Budget USD" inputmode="numeric"></label><label>💬 Message (optional)<textarea data-k="Message" rows="3"></textarea></label><a class="b" target="_blank" rel="noopener">📲 Send on WhatsApp</a></form></section>
+<section class="w sec"><h2>Site List</h2><p class="m">Ask for the current list of websites and prices.</p><div class="c rv" style="max-width:580px;margin-top:28px"><h3>📊 Guest post sheet</h3><p>Niches, sites and prices.</p><a class="b wl sm" id="sheet" data-s="the site list">📋 Get the list</a></div></section>
+<section class="w sec faq" id="s-faq"><h2>FAQ</h2><details class="c rv"><summary>Which niches do you cover?</summary><p>Send me your niche on WhatsApp and I will tell you what is possible.</p></details><details class="c rv"><summary>Can I approve sites first?</summary><p>Yes. Nothing is published before you approve the site.</p></details><details class="c rv"><summary>What do I get at the end?</summary><p>The live link and a short report.</p></details><details class="c rv"><summary>Do you guarantee rankings?</summary><p>No. Nobody can honestly guarantee a Google position.</p></details></section>
+</div>
+<div class="page" id="p-reviews">
+<section class="w sec" id="s-reviews"><h2>Client Reviews</h2><p class="m">No reviews published yet. Worked with me? Send yours on WhatsApp.</p><form class="c fm" id="rf"><h3>⭐ Write a review</h3><div class="stars" role="group" aria-label="Rating"><button type="button" aria-label="1 stars">★</button><button type="button" aria-label="2 stars">★</button><button type="button" aria-label="3 stars">★</button><button type="button" aria-label="4 stars">★</button><button type="button" aria-label="5 stars">★</button></div><input type="hidden" data-k="Rating" id="rate"><label>👤 Your name<input data-k="Name"></label><label>🛠️ Service<select data-k="Service"><option>Guest Posting</option><option>SEO</option><option>Content Writing</option><option>Development</option></select></label><label>💬 Review<textarea data-k="Review" rows="3"></textarea></label><a class="b" target="_blank" rel="noopener">📲 Send review</a></form></section>
+</div>
+<div class="page" id="p-contact">
+<section class="w sec" id="s-contact"><div class="cta rv"><h2>Contact me on WhatsApp</h2><p class="num" style="margin-top:14px">0300 7755489</p><div class="row" style="justify-content:center"><a class="b wl">💬 Send message</a><button type="button" class="o" id="copy">📋 Copy number</button></div></div></section>
+</div>
+</main>
+<footer><div class="w">
+<div class="g">
+<div><a class="logo" href="#home"></a><p class="m">SEO, guest posting, development and content writing.</p></div>
+<div><h3>Pages</h3><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#guest">Guest Post</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+<div><h3>Contact</h3><a class="wl">WhatsApp: 0300 7755489</a></div>
+</div>
+<p class="copy">© <span id="yr">2026</span> Wahab Khan. All rights reserved.</p><div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="o" id="anim">Animations: On</button><a class="o" href="#home" style="display:inline-block">Back to top ↑</a></div>
+</div></footer>
+<a class="wa wl" aria-label="Message on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></a>
+<script>
+var mark='<svg width="50" height="50" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 2l24 14v28L30 58 6 44V16z" fill="#17140d" stroke="#f0d078" stroke-width="2.5"/><text x="30" y="39" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#c9972f">WK</text></svg><span><b>Wahab Khan</b></span>';
+document.querySelectorAll('.logo').forEach(function(e){e.innerHTML=mark});
+document.querySelectorAll('.wl').forEach(function(a){a.href='https://wa.me/923007755489?text='+encodeURIComponent('Hi Wahab, I saw your portfolio and want to discuss '+(a.dataset.s||'a project')+'.');a.target='_blank';a.rel='noopener'});
+document.getElementById('yr').textContent=new Date().getFullYear();
+var io=window.IntersectionObserver&&new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})});
+document.querySelectorAll('.rv').forEach(function(e){io?io.observe(e):e.classList.add('in')});
+var SHEET_URL=''; // paste your Google Sheet link between the quotes
+if(SHEET_URL){var sh=document.getElementById('sheet');sh.href=SHEET_URL;sh.textContent='📋 Open the sheet'}
+function show(){var n=location.hash.slice(1);if(!document.getElementById('p-'+n))n='home';
+document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id==='p-'+n)});
+document.querySelectorAll('.links a[href^="#"]').forEach(function(a){a.hash==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+document.querySelectorAll('.fm').forEach(function(f){var a=f.querySelector('a.b');function up(){var t=f.id==='of'?'Hi Wahab, I want a guest post.':'Hi Wahab, here is my review.';f.querySelectorAll('[data-k]').forEach(function(e){if(e.value.trim())t+='\n'+e.dataset.k+': '+e.value.trim()});a.href='https://wa.me/923007755489?text='+encodeURIComponent(t)}f.addEventListener('input',up);f.addEventListener('submit',function(e){e.preventDefault()});f.up=up;up()});
+var st=document.querySelectorAll('.stars button');st.forEach(function(b,n){b.onclick=function(){st.forEach(function(x,k){x.classList.toggle('on',k<=n)});document.getElementById('rate').value=(n+1)+'/5';document.getElementById('rf').up()}});
+document.querySelectorAll('.shot').forEach(function(c){c.onclick=function(){var o=document.createElement('button');o.type='button';o.className='zoom';o.innerHTML='<div class="c">'+c.innerHTML+'<p>Tap to close</p></div>';o.onclick=function(){o.remove()};document.body.appendChild(o);o.focus()}});
+document.getElementById('copy').onclick=function(){var b=this;try{navigator.clipboard.writeText('03007755489').then(function(){b.textContent='✅ Copied'},function(){})}catch(e){}};
+document.getElementById('anim').onclick=function(){var off=document.body.classList.toggle('still');this.textContent='Animations: '+(off?'Off':'On')};
+var words=['Quality Backlinks','Blogger Outreach','SEO Content','Web Development'],w=0,i=words[0].length,del=true,el=document.getElementById('type');
+function type(){var t=words[w];i+=del?-1:1;el.textContent=t.slice(0,i)||'\u00a0';var d=del?45:90;
+if(!del&&i===t.length){del=true;d=1300}else if(del&&i===0){del=false;w=(w+1)%words.length;d=250}setTimeout(type,d)}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(type,1500);
+addEventListener('scroll',function(){var h=document.documentElement;document.getElementById('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'},{passive:true});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+var cv=document.getElementById('fx'),x=cv.getContext('2d'),P=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+for(var k=0;k<60;k++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,u:Math.random()-.5,v:Math.random()-.5});
+(function draw(){x.clearRect(0,0,cv.width,cv.height);P.forEach(function(p,n){p.x=(p.x+p.u*.6+cv.width)%cv.width;p.y=(p.y+p.v*.6+cv.height)%cv.height;x.fillStyle='#f0d07899';x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill();
+for(var m=n+1;m<P.length;m++){var q=P[m],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){x.strokeStyle='rgba(201,151,47,'+(1-d/120)*.35+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});requestAnimationFrame(draw)})();
+document.querySelectorAll('.c').forEach(function(c){c.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=c.getBoundingClientRect();c.style.transform='perspective(700px) rotateY('+((e.clientX-r.left)/r.width-.5)*14+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*14+'deg) translateY(-6px)'});c.addEventListener('pointerleave',function(){c.style.transform=''})});
+}
+</script>
+</body>
+</html>
